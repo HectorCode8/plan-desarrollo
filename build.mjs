@@ -100,17 +100,6 @@ async function build() {
   console.log('Minificando HTML principal...');
   await minifyHtmlFile('index.html', 'index.html');
 
-  try {
-    console.log('Minificando página secundaria 2027.html...');
-    await minifyHtmlFile('2027.html', '2027.html');
-  } catch (err) {
-    if (err.code === 'ENOENT') {
-      console.warn('Aviso: 2027.html no se encontró, omito minificación.');
-    } else {
-      throw err;
-    }
-  }
-
   console.log('Copiando archivos estáticos...');
   await copyStaticFiles();
 
