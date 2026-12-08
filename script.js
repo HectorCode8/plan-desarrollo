@@ -29,6 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.entries(AXIS_META).map(([id, meta]) => [meta.slug, id])
     );
 
+    const AXIS_ORDER = Object.keys(AXIS_META);
+
     // Íconos SVG minimalistas (trazo consistente en cualquier dispositivo)
     const ICONS = {
         bus: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M16 6v6"/><path d="M2 12h20"/><path d="M7 18h.01"/><path d="M17 18h.01"/><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M6 20v1"/><path d="M18 20v1"/></svg>',
@@ -892,6 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.history.replaceState(null, '', `#${AXIS_META[targetId].slug}`);
         }
 
+        updateAxisPager(targetId);
         renderCards(targetId);
 
         requestAnimationFrame(() => {
@@ -931,6 +934,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Navegación rápida "Eje anterior / Siguiente eje"
+    const axisPager = document.getElementById('axis-pager');
+    const axisPrevBtn = document.getElementById('axis-prev-btn');
+    const axisNextBtn = document.getElementById('axis-next-btn');
+    const axisPrevLabel = document.getElementById('axis-prev-label');
+    const axisNextLabel = document.getElementById('axis-next-label');
+
+    function updateAxisPager(targetId) {
+        const idx = AXIS_ORDER.indexOf(targetId);
+        if (idx === -1) return;
+        const prevId = AXIS_ORDER[(idx - 1 + AXIS_ORDER.length) % AXIS_ORDER.length];
+        const nextId = AXIS_ORDER[(idx + 1) % AXIS_ORDER.length];
+        if (axisPrevBtn) axisPrevBtn.dataset.target = prevId;
+        if (axisNextBtn) axisNextBtn.dataset.target = nextId;
+        if (axisPrevLabel) axisPrevLabel.textContent = AXIS_META[prevId].name;
+        if (axisNextLabel) axisNextLabel.textContent = AXIS_META[nextId].name;
+    }
+
+    [axisPrevBtn, axisNextBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            if (btn.dataset.target) activateSection(btn.dataset.target);
+        });
+    });
+
     // Eventos de pestañas + accesibilidad por teclado
     navButtons.forEach((button, idx) => {
         button.addEventListener('click', () => {
@@ -947,32 +975,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 navButtons[newIdx].focus();
                 activateSection(navButtons[newIdx].dataset.target);
-            }
-        });
-    });
-
-    // Botones "Compartir eje"
-    document.querySelectorAll('[data-share-axis]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-            const axisId = btn.dataset.shareAxis;
-            const meta = AXIS_META[axisId] || AXIS_META.eje1;
-            const shareUrl = `${window.location.origin}${window.location.pathname}#${meta.slug}`;
-            const shareData = {
-                title: `Teocuitatlán 2027–2030 · ${meta.name}`,
-                text: `Conoce las propuestas del eje de ${meta.name} para Teocuitatlán 2027–2030:`,
-                url: shareUrl
-            };
-            if (navigator.share) {
-                try {
-                    await navigator.share(shareData);
-                    return;
-                } catch {}
-            }
-            try {
-                await navigator.clipboard.writeText(shareUrl);
-                showToast(`Enlace de ${meta.name} copiado para compartir`);
-            } catch {
-                showToast(shareUrl);
             }
         });
     });
@@ -1078,15 +1080,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const dpr = window.devicePixelRatio || 1;
-        const CONFIG = {
-            COUNT: prefersReduce ? 40 : 100,
-            LINK_DIST: 130,
-            MAX_LINKS_PER_PARTICLE: 8
-        };
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+        function getConfig() {
+            const isMobile = window.innerWidth < 768;
+            if (isMobile) {
+                return {
+                    COUNT: prefersReduce ? 18 : 36,
+                    LINK_DIST: 95,
+                    MAX_LINKS_PER_PARTICLE: 4,
+                    MAX_TOTAL_LINKS: 80
+                };
+            }
+            return {
+                COUNT: prefersReduce ? 36 : 85,
+                LINK_DIST: 130,
+                MAX_LINKS_PER_PARTICLE: 7,
+                MAX_TOTAL_LINKS: 220
+            };
+        }
+
+        let CONFIG = getConfig();
         let particles = [];
         const linksMap = new Map();
+        let rafId = null;
+        let isPaused = Boolean(document.hidden);
 
         function rand(min, max) {
             return Math.random() * (max - min) + min;
@@ -1133,8 +1151,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         window.addEventListener('resize', () => {
+            const nextConfig = getConfig();
+            const countChanged = nextConfig.COUNT !== CONFIG.COUNT;
+            CONFIG = nextConfig;
             resize();
-            spawn(true);
+            if (countChanged) {
+                linksMap.clear();
+                particles = [];
+                spawn(false);
+            } else {
+                spawn(true);
+            }
         });
         resize();
         spawn();
@@ -1143,6 +1170,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let frameCount = 0;
 
         function draw(now) {
+            if (isPaused) {
+                rafId = null;
+                return;
+            }
             const w = canvas.width / dpr;
             const h = canvas.height / dpr;
             ctx.clearRect(0, 0, w, h);
@@ -1211,7 +1242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             const prob = (0.25 + depthMix * 0.5) * proximity;
                             if (Math.random() < prob) {
                                 const key = `${i}-${j}`;
-                                if (!linksMap.has(key) && linksMap.size < 260) {
+                                if (!linksMap.has(key) && linksMap.size < CONFIG.MAX_TOTAL_LINKS) {
                                     const baseAlpha = proximity * 0.55 * (pa.o + pb.o) / 2;
                                     if (baseAlpha > 0.04) {
                                         linksMap.set(key, {
@@ -1292,10 +1323,26 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             frameCount++;
-            requestAnimationFrame(draw);
+            rafId = requestAnimationFrame(draw);
         }
 
-        requestAnimationFrame(draw);
+        function startLoop() {
+            if (!isPaused && rafId === null) {
+                rafId = requestAnimationFrame(draw);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            isPaused = Boolean(document.hidden);
+            if (isPaused && rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            } else {
+                startLoop();
+            }
+        });
+
+        startLoop();
 
         window.addEventListener('scroll', () => {
             const delta = window.scrollY - lastY;

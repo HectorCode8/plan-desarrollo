@@ -4,7 +4,8 @@
   "description": "Sitio ciudadano Teocuitatlán 2027-2030",
   "scripts": {
     "clean": "rimraf dist",
-    "build": "npm run clean && npm run build:resumen && node build.mjs",
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./tailwind.css --minify",
+    "build": "npm run clean && npm run build:css && npm run build:resumen && node build.mjs",
     "build:resumen": "node tools/generate-resumen.mjs",
     "lint:html": "npx htmlhint index.html",
     "lint": "npm run lint:html"
@@ -22,6 +23,7 @@
     "html-minifier-terser": "^7.2.0",
     "htmlhint": "^1.7.1",
     "pdfkit": "^0.15.0",
-    "rimraf": "^5.0.0"
+    "rimraf": "^5.0.0",
+    "tailwindcss": "^3.4.17"
   }
 }

@@ -237,31 +237,8 @@ textarea:focus-visible {
     );
 }
 
-.hero-badge {
-    background: rgba(15, 23, 42, 0.58);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.hero-badge-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: #38bdf8;
-    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
-}
-
-.hero-kicker {
+.hero-title {
     color: #fbbf24;
-}
-
-.hero-year {
-    background: linear-gradient(135deg, #ffffff 10%, #7dd3fc 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
 }
 
 #theme-toggle {
@@ -395,34 +372,51 @@ html[data-theme="night"] .cta-secondary {
     margin-left: 0.25rem;
 }
 
-.principle-card {
-    background: var(--surface);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.principle-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
-}
-
-.principle-num {
-    display: inline-block;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 0.18rem 0.55rem;
+.author-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.95rem 0.4rem 0.45rem;
     border-radius: 9999px;
-    background: var(--surface-tint);
-    color: var(--primary-600);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
 }
 
-html[data-theme="night"] .principle-num {
-    color: var(--primary-400);
+.author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-500) 100%);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    box-shadow: 0 6px 16px -6px rgba(2, 132, 199, 0.65);
+    object-fit: cover;
+}
+
+.author-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.author-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-strong);
+}
+
+.author-role {
+    font-size: 0.72rem;
+    color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -559,38 +553,6 @@ html[data-theme="night"] .principle-num {
 }
 
 html[data-theme="night"] .axis-pill {
-    color: var(--primary-400);
-}
-
-.share-axis-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    align-self: flex-start;
-    padding: 0.52rem 0.95rem;
-    border-radius: 9999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    background: var(--surface);
-    color: var(--text-body);
-    border: 1px solid var(--border-color);
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-}
-
-@media (min-width: 640px) {
-    .share-axis-btn {
-        align-self: auto;
-    }
-}
-
-.share-axis-btn:hover {
-    border-color: var(--border-strong);
-    color: var(--primary-600);
-    transform: translateY(-1px);
-}
-
-html[data-theme="night"] .share-axis-btn:hover {
     color: var(--primary-400);
 }
 
@@ -1050,6 +1012,74 @@ html[data-theme="night"] .social-pill:hover {
 
 .site-toast[hidden] {
     display: none;
+}
+
+/* ==========================================================================
+   PAGINADOR DE EJES
+   ========================================================================== */
+.axis-pager {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.axis-pager-btn {
+    flex: 1;
+    max-width: 280px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-strong);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.axis-pager-next {
+    justify-content: flex-end;
+}
+
+.axis-pager-btn:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.axis-pager-btn svg {
+    color: var(--primary-500);
+}
+
+.axis-pager-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.axis-pager-kicker {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.axis-pager-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-strong);
+}
+
+.proposal-card.card-highlight {
+    border-color: var(--primary-400);
+    box-shadow: 0 0 0 3px var(--surface-tint), var(--shadow-hover);
 }
 
 /* Animaciones respetuosas */

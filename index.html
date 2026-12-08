@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visión Teocuitatlán 2027-2030</title>
-    <meta name="description" content="Iniciativa ciudadana abierta para Teocuitatlán de Corona 2027–2030: propuestas claras y cercanas para cabecera y comunidades.">
-    <link rel="canonical" href="https://plan-desarrollo-teocuitatlan.netlify.app/">
+    <meta name="description" content="Visión abierta para Teocuitatlán de Corona 2027–2030: propuestas claras y cercanas para cabecera y comunidades.">
+    <link rel="canonical" href="https://teocuitatlan2027.netlify.app/">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0284c7">
 
@@ -13,11 +13,11 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Teocuitatlán 2027-2030">
-    <meta property="og:url" content="https://plan-desarrollo-teocuitatlan.netlify.app/">
+    <meta property="og:url" content="https://teocuitatlan2027.netlify.app/">
     <meta property="og:title" content="Visión Teocuitatlán 2027-2030 | Futuro Compartido">
     <meta property="og:description" content="Propuesta ciudadana para un Teocuitatlán más seguro, conectado y próspero en su cabecera y en cada comunidad.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/HectorCode8/plan-desarrollo/main/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/HectorCode8/plan-desarrollo/main/og-image.jpg">
+    <meta property="og:image" content="https://teocuitatlan2027.netlify.app/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://teocuitatlan2027.netlify.app/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="Atardecer sobre Teocuitatlán con la torre de la iglesia y el paisaje urbano.">
     <meta property="og:image:width" content="1200">
@@ -25,19 +25,20 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://plan-desarrollo-teocuitatlan.netlify.app/">
+    <meta name="twitter:url" content="https://teocuitatlan2027.netlify.app/">
     <meta name="twitter:title" content="Visión Teocuitatlán 2027-2030 | Futuro Compartido">
-    <meta name="twitter:description" content="Visión ciudadana independiente para un Teocuitatlán renovado: prosperidad compartida, seguridad confiable y calidad de vida.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/HectorCode8/plan-desarrollo/main/og-image.jpg">
+    <meta name="twitter:description" content="Visión para un Teocuitatlán renovado: prosperidad compartida, seguridad confiable y calidad de vida.">
+    <meta name="twitter:image" content="https://teocuitatlan2027.netlify.app/og-image.jpg">
     <meta name="twitter:image:alt" content="Atardecer sobre Teocuitatlán con la torre de la iglesia y el paisaje urbano.">
 
     <!-- Facebook App ID for Debugger/Insights -->
     <meta property="fb:app_id" content="1271357648048927">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="tailwind.css" as="style">
+    <link rel="stylesheet" href="tailwind.css">
     <link rel="preload" href="style.css" as="style">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -61,9 +62,9 @@
             <div class="hero-media" aria-hidden="true"></div>
             <div class="hero-overlay" aria-hidden="true"></div>
 
-            <div class="relative z-10 px-6 sm:px-10 md:px-14 pt-6 sm:pt-8 pb-10 sm:pb-12">
+            <div class="relative z-10 px-5 sm:px-10 md:px-14 pt-4 sm:pt-7 pb-7 sm:pb-12">
                 <!-- Barra superior dentro del Hero -->
-                <div class="flex items-center justify-end gap-2.5 mb-6 sm:mb-8">
+                <div class="flex items-center justify-end gap-2.5 mb-3 sm:mb-7">
                     <button id="theme-toggle" type="button" aria-label="Cambiar modo día o noche" title="Cambiar modo día/noche" data-mode-switch class="shrink-0">
                         <span class="icon" aria-hidden="true">☀️</span>
                         <span class="theme-label hidden sm:inline">Modo día</span>
@@ -72,25 +73,22 @@
 
                 <!-- Contenido principal del Hero -->
                 <div class="max-w-3xl">
-                    <p class="hero-kicker font-title text-sm sm:text-base font-bold uppercase tracking-widest mb-3">
-                        Teocuitatlán de Corona, Jalisco
-                    </p>
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-title font-extrabold tracking-tight text-white leading-tight">
-                        Teocuitatlán <span class="hero-year">2027–2030</span>
+                    <h1 class="hero-title text-3xl sm:text-5xl md:text-6xl font-title font-extrabold tracking-tight leading-tight">
+                        Teocuitatlán 2027–2030
                     </h1>
-                    <p class="text-xl sm:text-2xl font-title font-semibold text-sky-200 mt-2">
+                    <p class="text-lg sm:text-2xl font-title font-semibold text-sky-200 mt-1.5 sm:mt-2">
                         Futuro Compartido
                     </p>
-                    <p class="text-base sm:text-lg text-slate-200/95 mt-5 max-w-2xl leading-relaxed">
+                    <p class="text-sm sm:text-lg text-slate-200/95 mt-3.5 sm:mt-5 max-w-2xl leading-relaxed">
                         Una agenda ciudadana pensada desde la realidad diaria de nuestras familias: mejores traslados, calles y servicios que funcionen, tranquilidad en tu colonia y oportunidades reales en la cabecera y en cada comunidad.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mt-7 sm:mt-8">
-                        <a href="#ejes" class="cta-primary inline-flex items-center justify-center gap-2.5 font-title font-bold text-sm sm:text-base py-3.5 px-7 rounded-full">
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 mt-5 sm:mt-8">
+                        <a href="#ejes" class="cta-primary inline-flex items-center justify-center gap-2.5 font-title font-bold text-sm sm:text-base py-3 sm:py-3.5 px-7 rounded-full">
                             <span>Conocer las propuestas</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </a>
-                        <a href="assets/resumen-ejecutivo.pdf" class="hero-cta-ghost inline-flex items-center justify-center gap-2 font-title font-semibold text-sm sm:text-base py-3.5 px-6 rounded-full" download>
+                        <a href="assets/resumen-ejecutivo.pdf" class="hero-cta-ghost inline-flex items-center justify-center gap-2 font-title font-semibold text-sm sm:text-base py-3 sm:py-3.5 px-6 rounded-full" download>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
                             <span>Descargar Resumen PDF</span>
                         </a>
@@ -98,7 +96,7 @@
                 </div>
 
                 <!-- Franja de cifras clave -->
-                <div class="hero-stats grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-10 pt-7 border-t border-white/15">
+                <div class="hero-stats grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mt-7 sm:mt-10 pt-5 sm:pt-7 border-t border-white/15">
                     <div class="hero-stat-item">
                         <div class="text-2xl sm:text-3xl font-title font-extrabold text-white">7</div>
                         <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Ejes prioritarios</div>
@@ -124,7 +122,7 @@
             <div class="vision-card w-full max-w-4xl mx-auto rounded-3xl p-6 sm:p-10 md:p-12">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
                     <span class="section-eyebrow">Nuestra Visión</span>
-                    <span class="text-xs sm:text-sm text-muted italic">Iniciativa ciudadana independiente, abierta a todas las voces</span>
+                    <span class="text-xs sm:text-sm text-muted italic">Abierta a todas las voces de nuestro municipio</span>
                 </div>
                 <h2 id="vision-heading" class="text-2xl sm:text-3xl font-title font-bold brand-heading mb-5">
                     Un Teocuitatlán donde valga la pena quedarse, trabajar y ver crecer a la familia
@@ -139,28 +137,13 @@
                     <p class="text-sm text-muted">
                         Puertas abiertas, transparencia y trabajo constante con la gente.
                     </p>
-                    <div class="signature-block" aria-label="Autor: Ingeniero Héctor Haro Hermosillo">
-                        <span class="founder-badge">Ing. Héctor Haro Hermosillo</span>
+                    <div class="author-profile" aria-label="Autor: Ingeniero Héctor Haro Hermosillo">
+                        <span class="author-avatar" aria-hidden="true">HH</span>
+                        <div class="author-info">
+                            <span class="author-name">Ing. Héctor Haro Hermosillo</span>
+                            <span class="author-role">Teocuitatlán de Corona, Jalisco</span>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- 3 Principios de cómo trabajar -->
-            <div class="w-full max-w-4xl mx-auto grid sm:grid-cols-3 gap-4 mt-5">
-                <div class="principle-card rounded-2xl p-5">
-                    <span class="principle-num">01</span>
-                    <h3 class="font-title font-bold text-base brand-heading mt-2">Cabecera y comunidades por igual</h3>
-                    <p class="text-sm text-muted mt-1.5 leading-relaxed">Cada eje incluye acciones directas para delegaciones y rancherías, no solo para el centro.</p>
-                </div>
-                <div class="principle-card rounded-2xl p-5">
-                    <span class="principle-num">02</span>
-                    <h3 class="font-title font-bold text-base brand-heading mt-2">Planeación seria, no ocurrencias</h3>
-                    <p class="text-sm text-muted mt-1.5 leading-relaxed">Soluciones prácticas con metas medibles, presupuesto responsable y seguimiento público.</p>
-                </div>
-                <div class="principle-card rounded-2xl p-5">
-                    <span class="principle-num">03</span>
-                    <h3 class="font-title font-bold text-base brand-heading mt-2">Escucha abierta y permanente</h3>
-                    <p class="text-sm text-muted mt-1.5 leading-relaxed">Este documento es un punto de partida vivo: tus ideas y prioridades ayudan a perfeccionarlo.</p>
                 </div>
             </div>
         </section>
@@ -168,8 +151,7 @@
         <!-- ENCABEZADO DE EJES + BARRA DE NAVEGACIÓN STICKY -->
         <div id="ejes" class="scroll-mt-6">
             <div class="text-center max-w-2xl mx-auto mb-6">
-                <span class="section-eyebrow">Agenda 2027–2030</span>
-                <h2 class="text-2xl sm:text-3xl font-title font-bold brand-heading mt-2">
+                <h2 class="text-2xl sm:text-3xl font-title font-bold brand-heading">
                     Los 7 Ejes de Trabajo
                 </h2>
                 <p class="text-sm sm:text-base text-muted mt-2">
@@ -177,7 +159,7 @@
                 </p>
             </div>
 
-            <div class="sticky-nav-shell mb-10">
+            <div id="axes-nav-shell" class="sticky-nav-shell mb-10">
                 <nav class="nav-track" id="main-nav" role="tablist" aria-label="Ejes del plan">
                     <button id="tab-eje1" type="button" role="tab" aria-controls="eje1" aria-selected="true" tabindex="0" data-target="eje1" data-slug="infraestructura" class="nav-button active" aria-label="Infraestructura, pestaña 1 de 7">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/></svg>
@@ -219,10 +201,6 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Infraestructura que Conecta y Dignifica</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Obras duraderas, transporte confiable y espacios públicos bien iluminados para vivir mejor todos los días.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje1" aria-label="Compartir eje de Infraestructura">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -235,10 +213,6 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Economía Local y Campo Fuerte</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Respaldo real al campo, al comercio y a quienes emprenden, para que el trabajo rinda y se quede en casa.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje2" aria-label="Compartir eje de Economía">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -251,10 +225,6 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Seguridad Cercana e Inteligente</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Presencia policial constante, prevención comunitaria y tecnología útil para recuperar la tranquilidad familiar.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje3" aria-label="Compartir eje de Seguridad">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -267,10 +237,6 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Gobierno Cercano y Transparente</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Atención directa en tu comunidad, trámites sin filas innecesarias y cuentas visibles peso por peso.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje4" aria-label="Compartir eje de Gobierno">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -283,10 +249,6 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Salud y Bienestar Familiar</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Atención médica oportuna en tu comunidad, prevención real y cuidado digno para niñas, jóvenes y adultos mayores.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje5" aria-label="Compartir eje de Salud">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -299,10 +261,6 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Energía, Agua y Medio Ambiente</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Soluciones prácticas que cuidan nuestra tierra, protegen el agua y ayudan a reducir gastos en el hogar.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje6" aria-label="Compartir eje de Sostenibilidad">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -315,15 +273,30 @@
                         <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading tracking-tight mt-1.5">Deporte y Juventud</h3>
                         <p class="text-base sm:text-lg text-muted mt-1.5">Espacios dignos para convivir en familia y respaldo real para que el talento joven crezca en su propia tierra.</p>
                     </div>
-                    <button type="button" class="share-axis-btn" data-share-axis="eje7" aria-label="Compartir eje de Deporte">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                        <span>Compartir eje</span>
-                    </button>
                 </div>
                 <div class="featured-container mb-7"></div>
                 <div class="proposals-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
         </main>
+
+        <!-- Navegación rápida entre ejes -->
+        <nav id="axis-pager" class="axis-pager mt-9" aria-label="Navegar entre ejes">
+            <button type="button" id="axis-prev-btn" class="axis-pager-btn axis-pager-prev">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"/></svg>
+                <span class="axis-pager-text">
+                    <span class="axis-pager-kicker">Eje anterior</span>
+                    <span class="axis-pager-label" id="axis-prev-label">Deporte</span>
+                </span>
+            </button>
+            <button type="button" id="axis-next-btn" class="axis-pager-btn axis-pager-next">
+                <span class="axis-pager-text text-right">
+                    <span class="axis-pager-kicker">Siguiente eje</span>
+                    <span class="axis-pager-label" id="axis-next-label">Economía</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+        </nav>
+
         <p class="text-center text-xs text-muted mt-8 max-w-2xl mx-auto">
             Nota de transparencia: Las cifras y gráficas muestran metas de referencia a 3 años (2027–2030), pensadas para afinarse con diagnóstico técnico y aportaciones de cada comunidad.
         </p>
@@ -365,7 +338,7 @@
             <span class="section-eyebrow">Participación Ciudadana</span>
             <h3 class="text-2xl sm:text-3xl font-title font-bold brand-heading mt-2">Construyamos juntos Teocuitatlán</h3>
             <p class="text-body mt-3">
-                Una iniciativa de <span class="founder-badge founder-badge-sm" aria-label="Ingeniero Héctor Haro Hermosillo">Ing. Héctor Haro Hermosillo</span>
+                Una propuesta de <span class="founder-badge founder-badge-sm" aria-label="Ingeniero Héctor Haro Hermosillo">Ing. Héctor Haro Hermosillo</span>
             </p>
             <p class="text-muted max-w-xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
                 Nadie conoce mejor lo que hace falta en tu calle, colonia o comunidad que quienes viven ahí todos los días. Comparte tus ideas y ayúdanos a enriquecer esta agenda 2027–2030.
@@ -394,7 +367,7 @@
             </div>
 
             <p class="text-xs text-muted">
-                Visión Teocuitatlán 2027–2030 · Iniciativa ciudadana independiente
+                Visión Teocuitatlán 2027–2030 · Futuro Compartido
             </p>
         </footer>
     </div>
@@ -470,8 +443,8 @@
     <div id="site-toast" class="site-toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Librerías UI y Gráficas -->
-    <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

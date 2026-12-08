@@ -66,6 +66,7 @@ async function minifyHtmlFile(source, destination) {
 
 async function copyStaticFiles() {
   const assets = [
+    'tailwind.css',
     'favicon.svg',
     'og-image.jpg',
     '_headers',
